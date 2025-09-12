@@ -13,6 +13,21 @@ import ForgotPassword from "./pages/ForgotPassword";
 import AuthAction from "./pages/AuthAction";
 import { Footer, Navbar } from "./components";
 import Profile from "./pages/Profile";
+import EQTest from "./pages/EQTest";
+import toast, { Toaster } from "react-hot-toast";
+import Protector from "./components/Protector";
+import EmotionalCoach from "./pages/EmotionalCoach";
+import { useDBUser } from "./context/UserContext";
+import AlertModal from "./components/reuseit/AlertModal";
+import { useEffect, useState } from "react";
+
+const moods = [
+  { id: 1, label: "Stressed", emoji: "😣", value: 1 },
+  { id: 2, label: "Sad", emoji: "😔", value: 2 },
+  { id: 3, label: "Neutral", emoji: "😐", value: 3 },
+  { id: 4, label: "Happy", emoji: "😊", value: 4 },
+  { id: 5, label: "Relaxed", emoji: "😌", value: 5 },
+];
 
 function App() {
   // Check if server is active / keep server active
@@ -26,13 +41,96 @@ function App() {
     retry: 10,
   });
 
+  const { dbUser } = useDBUser();
+
+  // Check if user has logged mood for the day
+  const { data: mood, isLoading: loadingMood } = useQuery({
+    queryKey: ["checkMoodAdded"],
+    queryFn: () => {
+      return axiosInstance.post("/eq/check-if-mood-exists", {
+        firebaseUID: dbUser?.firebaseUID,
+      });
+    },
+    refetchInterval: 60000,
+    refetchIntervalInBackground: true,
+    retry: 10,
+    enabled: !!dbUser?.firebaseUID,
+  });
+
+  const [open, setOpen] = useState(false);
+  const [selectedMood, setSelectedMood] = useState<number>(0);
+
   console.log(data, isLoading);
+
+  const handleSubmit = () => {
+    if (selectedMood !== 0) {
+      const moodObject = moods.find((m) => m.value === selectedMood);
+
+      axiosInstance
+        .post("/eq/add-mood", {
+          mood: moodObject?.label,
+          moodValue: moodObject?.value,
+          firebaseUID: dbUser?.firebaseUID,
+        })
+        .then(() => {
+          setOpen(false);
+        })
+        .catch((err) => {
+          console.error(err);
+          toast.error("Failed to log mood. Please try again.");
+        });
+    }
+  };
+
+  useEffect(() => {
+    if (!mood?.data?.moodAdded && !loadingMood) {
+      setOpen(true);
+    }
+  }, [mood]);
+
+  console.log("Mood:", mood);
 
   return (
     <div className="min-h-screen font-main flex flex-col dark:bg-darkbg dark:text-darkmodetext">
       <BrowserRouter>
         <Navbar />
+        <Toaster />
         <main className="flex-1">
+          {dbUser && (
+            <AlertModal isOpen={open} onClose={() => setOpen(false)}>
+              <div className="flex flex-col items-center gap-4 p-4 rounded-2xl max-w-md mx-auto">
+                <h2 className="text-xl font-semibold">
+                  How are you feeling today?
+                </h2>
+
+                <div className="flex gap-4">
+                  {moods.map((mood) => (
+                    <button
+                      key={mood.id}
+                      onClick={() => setSelectedMood(mood.value)}
+                      className={`flex w-20 flex-col items-center text-2xl p-2 rounded-lg transition ${
+                        selectedMood === mood.value
+                          ? "bg-blue-200 scale-110"
+                          : "bg-gray-100 hover:bg-gray-200"
+                      }`}
+                    >
+                      <span>{mood.emoji}</span>
+                      <span className="text-sm">{mood.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  disabled={selectedMood === 0}
+                  onClick={handleSubmit}
+                  className="px-6 py-2 mt-5 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition"
+                >
+                  Log my Mood!
+                </button>
+              </div>
+            </AlertModal>
+          )}
+
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/signup" element={<Signup />} />
@@ -41,8 +139,40 @@ function App() {
             <Route path="/signout" element={<Signout />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/auth-action" element={<AuthAction />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/edit-profile" element={<EditProfile />} />
+
+            <Route
+              path="/profile"
+              element={
+                <Protector>
+                  <Profile />
+                </Protector>
+              }
+            />
+            <Route
+              path="/edit-profile"
+              element={
+                <Protector>
+                  <EditProfile />
+                </Protector>
+              }
+            />
+            <Route
+              path="/eq-test"
+              element={
+                <Protector>
+                  <EQTest />
+                </Protector>
+              }
+            />
+
+            <Route
+              path="/emotional-coach"
+              element={
+                <Protector>
+                  <EmotionalCoach />
+                </Protector>
+              }
+            />
           </Routes>
         </main>
         <Footer />
