@@ -28,7 +28,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-100 via-purple-100 to-blue-100 text-gray-700">
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-10">
+      <section className="max-w-7xl text-center lg:text-left mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-10">
         <motion.div
           variants={fadeInUp}
           initial="hidden"
