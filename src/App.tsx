@@ -20,6 +20,8 @@ import EmotionalCoach from "./pages/EmotionalCoach";
 import { useDBUser } from "./context/UserContext";
 import AlertModal from "./components/reuseit/AlertModal";
 import { useEffect, useState } from "react";
+import Notes from "./pages/Notes";
+import Note from "./pages/Note";
 
 const moods = [
   { id: 1, label: "Stressed", emoji: "😣", value: 1 },
@@ -170,6 +172,26 @@ function App() {
               element={
                 <Protector>
                   <EmotionalCoach />
+                </Protector>
+              }
+            />
+
+            {/* View all your notes */}
+            <Route
+              path="/notes"
+              element={
+                <Protector>
+                  <Notes />
+                </Protector>
+              }
+            />
+
+            {/* Displays a note (Allows to edit if you're the note owner) */}
+            <Route
+              path="/notes/:noteId"
+              element={
+                <Protector>
+                  <Note />
                 </Protector>
               }
             />

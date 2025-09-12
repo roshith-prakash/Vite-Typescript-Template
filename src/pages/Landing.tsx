@@ -145,7 +145,7 @@ export default function LandingPage() {
         >
           MindBloom is here to support you every step of the way.
         </motion.p>
-        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+        <motion.div whileTap={{ scale: 0.95 }}>
           <Button className="bg-pink-500 hover:bg-pink-600 text-white rounded-2xl px-6 py-3 text-lg shadow-lg">
             Join MindBloom Now
           </Button>
