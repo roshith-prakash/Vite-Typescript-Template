@@ -113,75 +113,45 @@ const Navbar = () => {
         </Link>
 
         {/* LG screen links */}
-        <div className="hidden items-center -translate-x-14 gap-x-8 font-medium lg:flex">
+        <div className="hidden items-center text-lg font-semibold -translate-x-10 gap-x-8  lg:flex">
           {/* Home Page */}
           <Link
             to="/"
-            className="hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+            className="hover:text-cta dark:hover:text-indigo-600 transition-all"
           >
             Home
           </Link>
 
-          {dbUser ? (
+          {dbUser?.firebaseUID ? (
             <>
-              <Link
-                to="/leagues"
-                className="hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-              >
-                Leagues
+              <Link to="/eq-test" className="hover:text-indigo-600 transition">
+                EQ Test
               </Link>
               <Link
-                to="/leaderboard"
-                className="hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                to="/exercises"
+                className="hover:text-indigo-600 transition"
               >
-                Leaderboard
+                Exercises
               </Link>
+              <Link
+                to="/emotional-coach"
+                className="hover:text-indigo-600 transition"
+              >
+                Chatbot
+              </Link>
+              <Link to="/journal" className="hover:text-indigo-600 transition">
+                Journal
+              </Link>{" "}
             </>
           ) : (
             <>
-              {location.pathname != "/signup" && (
-                <button
-                  onClick={() => setIsSignUpModalOpen(true)}
-                  className="cursor-pointer hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-                >
-                  Sign up
-                </button>
-              )}
-
-              {location.pathname != "/signin" && (
-                <button
-                  onClick={() => setIsLoginModalOpen(true)}
-                  className="cursor-pointer hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-                >
-                  Sign in
-                </button>
-              )}
+              <Link to="/signup" className="hover:text-indigo-600 transition">
+                Signup
+              </Link>
+              <Link to="/signin" className="hover:text-indigo-600 transition">
+                Login
+              </Link>
             </>
-          )}
-
-          {/* FAQ Page */}
-          <Link
-            to="/faq"
-            className="hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-          >
-            FAQ
-          </Link>
-
-          {/* FAQ Page */}
-          <Link
-            to="/notices"
-            className="hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-          >
-            Notices
-          </Link>
-
-          {dbUser && (
-            <button
-              onClick={() => setIsSignOutModalOpen(true)}
-              className="cursor-pointer hover:text-cta dark:hover:text-darkmodeCTA transition-all"
-            >
-              Sign out
-            </button>
           )}
         </div>
 
@@ -440,11 +410,11 @@ const Navbar = () => {
             />
           </div>
 
-          <div className="mt-20 flex flex-col items-center justify-between gap-y-12 px-8 text-xl font-medium">
+          <div className="mt-20 flex flex-col text-xl  font-semibold items-center justify-between gap-y-12 px-8">
             {/*  Add your links here */}
             <button
               onClick={() => handleSearch("/")}
-              className="hover:text-cta w-fit cursor-pointer transition-all"
+              className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
               tabIndex={0}
               aria-label="Go to Home"
             >
@@ -454,27 +424,52 @@ const Navbar = () => {
             {dbUser ? (
               <>
                 <button
-                  onClick={() => handleSearch("/leagues")}
-                  className="hover:text-cta w-fit cursor-pointer transition-all"
+                  onClick={() => handleSearch("/eq-assessment")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
                   tabIndex={0}
-                  aria-label="Leagues"
+                  aria-label="Notes"
                 >
-                  Leagues
+                  EQ Test
                 </button>
                 <button
-                  onClick={() => handleSearch("/leaderboard")}
-                  className="hover:text-cta w-fit cursor-pointer transition-all"
+                  onClick={() => handleSearch("/exercises")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
                   tabIndex={0}
-                  aria-label="Leaderboard"
+                  aria-label="Notes"
                 >
-                  Leaderboard
+                  Exercises
+                </button>
+                <button
+                  onClick={() => handleSearch("/wellness-ai")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
+                  tabIndex={0}
+                  aria-label="Notes"
+                >
+                  Chatbot
+                </button>
+                <button
+                  onClick={() => handleSearch("/journal")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
+                  tabIndex={0}
+                  aria-label="Files"
+                >
+                  Journal
+                </button>
+
+                <button
+                  onClick={() => handleSearch("/signout")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
+                  tabIndex={0}
+                  aria-label="Sign out"
+                >
+                  Sign out
                 </button>
               </>
             ) : (
               <>
                 <button
                   onClick={() => handleSearch("/signup")}
-                  className="hover:text-cta w-fit cursor-pointer transition-all"
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
                   tabIndex={0}
                   aria-label="Sign up"
                 >
@@ -482,42 +477,13 @@ const Navbar = () => {
                 </button>{" "}
                 <button
                   onClick={() => handleSearch("/signin")}
-                  className="hover:text-cta w-fit cursor-pointer transition-all"
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
                   tabIndex={0}
                   aria-label="Sign in"
                 >
                   Sign in
                 </button>
               </>
-            )}
-
-            <button
-              onClick={() => handleSearch("/faq")}
-              className="hover:text-cta w-fit cursor-pointer transition-all"
-              tabIndex={0}
-              aria-label="FAQ Page"
-            >
-              FAQ
-            </button>
-
-            <button
-              onClick={() => handleSearch("/notices")}
-              className="hover:text-cta w-fit cursor-pointer transition-all"
-              tabIndex={0}
-              aria-label="Notices Page"
-            >
-              Notices
-            </button>
-
-            {dbUser && (
-              <button
-                onClick={() => handleSearch("/signout")}
-                className="hover:text-cta w-fit cursor-pointer transition-all"
-                tabIndex={0}
-                aria-label="Sign out"
-              >
-                Sign out
-              </button>
             )}
           </div>
 

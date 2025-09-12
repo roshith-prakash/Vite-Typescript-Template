@@ -22,6 +22,20 @@ import AlertModal from "./components/reuseit/AlertModal";
 import { useEffect, useState } from "react";
 import Notes from "./pages/Notes";
 import Note from "./pages/Note";
+import CounsellorDashboard from "./pages/CounsellorLandingPage";
+import WellnessOrganizerDashboard from "./pages/WellnessOrganizer";
+import CrisisSupportHelpline from "./pages/CrisisHelpine";
+import Chatroom from "./pages/ChatRoom";
+import HighEQUsers from "./pages/HighEQUsers";
+import ExercisesPage from "./pages/Exercises";
+import BreathingExercisePage from "./components/BreathingExercise";
+import EmpathyGame from "./components/EmpathyGame";
+import MemoryGame from "./components/MemoryGame";
+import MindfulnessQuiz from "./components/MindfulnessQuiz";
+import MotivationGame from "./components/MotivationGame";
+import ReflectionGame from "./components/ReflectionGame";
+import SocialGame from "./components/SocialGame";
+import GoalTracker from "./components/GoalTracker";
 
 const moods = [
   { id: 1, label: "Stressed", emoji: "😣", value: 1 },
@@ -85,10 +99,12 @@ function App() {
   };
 
   useEffect(() => {
-    if (!mood?.data?.moodAdded && !loadingMood) {
+    if (mood?.data?.moodAdded == false && !loadingMood) {
       setOpen(true);
+    } else {
+      setOpen(false);
     }
-  }, [mood]);
+  }, [mood?.data]);
 
   console.log("Mood:", mood);
 
@@ -105,12 +121,16 @@ function App() {
                   How are you feeling today?
                 </h2>
 
+                <p className="text-center text-sm mb-4">
+                  Let's jot down how we felt!
+                </p>
+
                 <div className="flex gap-4">
                   {moods.map((mood) => (
                     <button
                       key={mood.id}
                       onClick={() => setSelectedMood(mood.value)}
-                      className={`flex w-20 flex-col items-center text-2xl p-2 rounded-lg transition ${
+                      className={`flex w-20 cursor-pointer flex-col items-center text-2xl p-2 rounded-lg transition ${
                         selectedMood === mood.value
                           ? "bg-blue-200 scale-110"
                           : "bg-gray-100 hover:bg-gray-200"
@@ -125,7 +145,7 @@ function App() {
                 <button
                   disabled={selectedMood === 0}
                   onClick={handleSubmit}
-                  className="px-6 py-2 mt-5 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition"
+                  className="px-6 cursor-pointer py-2 mt-5 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition"
                 >
                   Log my Mood!
                 </button>
@@ -150,6 +170,7 @@ function App() {
                 </Protector>
               }
             />
+
             <Route
               path="/edit-profile"
               element={
@@ -158,6 +179,7 @@ function App() {
                 </Protector>
               }
             />
+
             <Route
               path="/eq-test"
               element={
@@ -178,7 +200,7 @@ function App() {
 
             {/* View all your notes */}
             <Route
-              path="/notes"
+              path="/journal"
               element={
                 <Protector>
                   <Notes />
@@ -188,10 +210,91 @@ function App() {
 
             {/* Displays a note (Allows to edit if you're the note owner) */}
             <Route
-              path="/notes/:noteId"
+              path="/journal/:noteId"
               element={
                 <Protector>
                   <Note />
+                </Protector>
+              }
+            />
+
+            <Route path="/counsellor" element={<CounsellorDashboard />} />
+            <Route
+              path="/wellness-organizer"
+              element={<WellnessOrganizerDashboard />}
+            />
+
+            <Route
+              path="/crisis-helpline"
+              element={<CrisisSupportHelpline />}
+            />
+
+            <Route path="/chat" element={<Chatroom />} />
+            <Route path="/room" element={<HighEQUsers />} />
+
+            <Route path="/exercises" element={<ExercisesPage />} />
+
+            <Route
+              path="/breathing"
+              element={
+                <Protector>
+                  <BreathingExercisePage />
+                </Protector>
+              }
+            />
+            <Route
+              path="/empathy"
+              element={
+                <Protector>
+                  <EmpathyGame />
+                </Protector>
+              }
+            />
+            <Route
+              path="/goal-tracker"
+              element={
+                <Protector>
+                  <GoalTracker />
+                </Protector>
+              }
+            />
+            <Route
+              path="/memory"
+              element={
+                <Protector>
+                  <MemoryGame />
+                </Protector>
+              }
+            />
+            <Route
+              path="/mindfulness"
+              element={
+                <Protector>
+                  <MindfulnessQuiz />
+                </Protector>
+              }
+            />
+            <Route
+              path="/motivation"
+              element={
+                <Protector>
+                  <MotivationGame />
+                </Protector>
+              }
+            />
+            <Route
+              path="/reflection"
+              element={
+                <Protector>
+                  <ReflectionGame />
+                </Protector>
+              }
+            />
+            <Route
+              path="/social"
+              element={
+                <Protector>
+                  <SocialGame />
                 </Protector>
               }
             />

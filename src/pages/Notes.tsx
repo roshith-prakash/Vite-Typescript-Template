@@ -354,7 +354,7 @@ const Notes = () => {
                         <div
                           key={note?.noteId}
                           className="group bg-white relative overflow-hidden shadow-xl max-w-2xs w-full rounded-xl flex flex-col dark:bg-white/5  px-5 py-5 transition-all cursor-pointer hover:scale-105 duration-150"
-                          onClick={() => navigate(`/notes/${note?.noteId}`)}
+                          onClick={() => navigate(`/journal/${note?.noteId}`)}
                         >
                           <div
                             onClick={(e) => {

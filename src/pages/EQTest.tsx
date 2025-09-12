@@ -69,7 +69,7 @@ export default function EQTest() {
       </h2>
       <p className="text-sm text-gray-500 mb-6">
         Rate each item from 1 (least) to 5 (most). Your responses help us
-        analyze your emotional intelligence.
+        analyze your emotional intelligence. Be Honest - we're here to help!
       </p>
 
       {/* Optional: Progress Bar */}
