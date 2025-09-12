@@ -20,8 +20,7 @@ import { FaUserPlus } from "react-icons/fa6";
 import { PiSignOutFill } from "react-icons/pi";
 import Avatar from "@/components/reuseit/Avatar";
 import AlertModal from "@/components/reuseit/AlertModal";
-
-import logo from "@/assets/logo_cropped.png";
+import { Flower2 } from "lucide-react";
 
 const Navbar = () => {
   const { dbUser } = useDBUser();
@@ -107,7 +106,7 @@ const Navbar = () => {
       >
         {/* MindBloom */}
         <Link to="/" aria-label="Home" className="flex gap-x-2 items-center">
-          <img src={logo} alt="MindBloom illustration" className="h-8 w-8" />
+          <Flower2 className="w-8 h-8 text-purple-600" />
           <span className="hidden md:block font-semibold text-2xl">
             MindBloom
           </span>
@@ -431,11 +430,7 @@ const Navbar = () => {
               onClick={() => handleSearch("/")}
               aria-label="Home"
             >
-              <img
-                src={logo}
-                alt="MindBloom illustration"
-                className="h-8 w-8"
-              />
+              <Flower2 className="w-8 h-8 text-purple-600" />
               <span className="font-semibold text-2xl">MindBloom</span>
             </button>
             <RxCross2
