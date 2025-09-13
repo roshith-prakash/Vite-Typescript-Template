@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Input from "@/components/reuseit/Input";
 import { axiosInstance } from "@/utils/axiosInstance";
+import { useQuery } from "@tanstack/react-query";
 
 interface Message {
   id: string;
@@ -19,19 +20,20 @@ export default function ChatWindow({ chatId, currentUserId }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [newMessage, setNewMessage] = useState("");
 
+  const { data } = useQuery({
+    queryKey: ["check"],
+    queryFn: () => {
+      return axiosInstance.get(`/chat/chats/${chatId}/messages`);
+    },
+    refetchInterval: 2000,
+    refetchIntervalInBackground: true,
+    retry: 10,
+  });
+
   useEffect(() => {
-    if (!chatId) return;
-
-    setMessages([]); // clear old messages
-
-    async function fetchMessages() {
-      const res = await axiosInstance.get(`/chat/chats/${chatId}/messages`);
-      const data = await res.data;
-      setMessages(data);
-    }
-
-    fetchMessages();
-  }, [chatId]);
+    console.log(data?.data);
+    setMessages(data?.data);
+  }, [data?.data]);
 
   async function handleSend() {
     if (!newMessage.trim()) return;
