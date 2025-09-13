@@ -235,6 +235,9 @@ const Navbar = () => {
               >
                 Mentorship
               </Link>{" "}
+              <Link to="/chats" className="hover:text-indigo-600 transition">
+                Chats
+              </Link>{" "}
               <Link to="/crisis" className="hover:text-indigo-600 transition">
                 Crisis
               </Link>{" "}
@@ -592,6 +595,9 @@ const Navbar = () => {
                   className="hover:text-indigo-600 transition"
                 >
                   Mentorship
+                </Link>{" "}
+                <Link to="/chats" className="hover:text-indigo-600 transition">
+                  Chats
                 </Link>{" "}
                 <Link to="/crisis" className="hover:text-indigo-600 transition">
                   Crisis

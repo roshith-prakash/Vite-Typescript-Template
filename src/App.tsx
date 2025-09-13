@@ -41,6 +41,7 @@ import { MentorshipMatching } from "./pages/MentorshipMatching";
 import { CrisisSupport } from "./pages/CrisisSupport";
 import { WellnessChallenges } from "./pages/WellnessChallenges";
 import { TeamCollaboration } from "./pages/TeamCollaboration";
+import ChatPage from "./pages/chat/ChatPage";
 
 const moods = [
   { id: 1, label: "Stressed", emoji: "😣", value: 1 },
@@ -238,23 +239,6 @@ function App() {
             />
 
             <Route
-              path="/chat"
-              element={
-                <Protector>
-                  <Chatroom />
-                </Protector>
-              }
-            />
-            <Route
-              path="/room"
-              element={
-                <Protector>
-                  <HighEQUsers />
-                </Protector>
-              }
-            />
-
-            <Route
               path="/exercises"
               element={
                 <Protector>
@@ -368,6 +352,11 @@ function App() {
                   <TeamCollaboration />
                 </Protector>
               }
+            />
+
+            <Route
+              path="/chats"
+              element={<ChatPage currentUserId={dbUser?.id} />}
             />
           </Routes>
         </main>
