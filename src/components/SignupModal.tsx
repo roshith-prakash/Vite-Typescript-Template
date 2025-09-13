@@ -13,7 +13,10 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { useState } from "react";
-import { isValidEmail, isValidPassword } from "@/functions/regexFunctions";
+import {
+  isValidEmail,
+  isValidPassword,
+} from "@/firebase/functions/regexFunctions";
 import { auth } from "@/firebase/firebase";
 import Input from "./reuseit/Input";
 

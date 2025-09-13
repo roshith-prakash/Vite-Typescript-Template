@@ -142,6 +142,12 @@ const Navbar = () => {
               <Link to="/journal" className="hover:text-indigo-600 transition">
                 Journal
               </Link>{" "}
+              <Link
+                to="/dashboard"
+                className="hover:text-indigo-600 transition"
+              >
+                Dashboard
+              </Link>{" "}
             </>
           ) : (
             <>
@@ -454,6 +460,14 @@ const Navbar = () => {
                   aria-label="Files"
                 >
                   Journal
+                </button>
+                <button
+                  onClick={() => handleSearch("/dashboard")}
+                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
+                  tabIndex={0}
+                  aria-label="Files"
+                >
+                  Dashboard
                 </button>
 
                 <button

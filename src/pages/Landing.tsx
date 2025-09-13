@@ -4,6 +4,8 @@ import { motion, Variants } from "framer-motion";
 import { Heart, Smile, Users } from "lucide-react";
 
 import logo from "@/assets/logo_cropped.png";
+import { useDBUser } from "@/context/UserContext";
+import { useNavigate } from "react-router-dom";
 
 // Variants for reusable animations
 const fadeInUp: Variants = {
@@ -25,6 +27,8 @@ const scaleIn: Variants = {
 };
 
 export default function LandingPage() {
+  const { dbUser } = useDBUser();
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-100 via-purple-100 to-blue-100 text-gray-700">
       {/* Hero Section */}
@@ -146,7 +150,16 @@ export default function LandingPage() {
           MindBloom is here to support you every step of the way.
         </motion.p>
         <motion.div whileTap={{ scale: 0.95 }}>
-          <Button className="bg-pink-500 hover:bg-pink-600 text-white rounded-2xl px-6 py-3 text-lg shadow-lg">
+          <Button
+            onClick={() => {
+              if (dbUser) {
+                navigate("/profile");
+              } else {
+                navigate("/signup");
+              }
+            }}
+            className="bg-pink-500 hover:bg-pink-600 text-white rounded-2xl px-6 py-3 text-lg shadow-lg"
+          >
             Join MindBloom Now
           </Button>
         </motion.div>

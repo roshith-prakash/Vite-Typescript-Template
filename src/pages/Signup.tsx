@@ -18,11 +18,16 @@ import {
 } from "firebase/auth";
 
 import { axiosInstance } from "@/utils/axiosInstance";
-import { isValidEmail, isValidPassword } from "../functions/regexFunctions";
+import {
+  isValidEmail,
+  isValidPassword,
+} from "../firebase/functions/regexFunctions";
 import { FaGoogle } from "react-icons/fa6";
 import { useDBUser } from "@/context/UserContext";
 
 const provider = new GoogleAuthProvider();
+
+import logo from "@/assets/logo_cropped.png";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -380,12 +385,7 @@ const Signup = () => {
 
         {/* Image Div - displayed only on laptop */}
         <div className="hidden lg:flex lg:flex-1  items-center justify-center">
-          <img
-            src={
-              "https://res.cloudinary.com/do8rpl9l4/image/upload/v1741164523/racecar_guyfno.svg"
-            }
-            className="max-w-[90%]"
-          />
+          <img src={logo} className="max-w-[90%]" />
         </div>
       </div>
     </>

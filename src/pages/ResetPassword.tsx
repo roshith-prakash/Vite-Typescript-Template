@@ -3,7 +3,7 @@ import { getAuth, confirmPasswordReset } from "firebase/auth";
 import ErrorStatement from "@/components/reuseit/ErrorStatement";
 import PasswordInput from "@/components/reuseit/PasswordInput";
 import PrimaryButton from "@/components/reuseit/PrimaryButton";
-import { isValidPassword } from "@/functions/regexFunctions";
+import { isValidPassword } from "@/firebase/functions/regexFunctions";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 

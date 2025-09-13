@@ -6,7 +6,7 @@ import {
   Signout,
   Signup,
 } from "./pages";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { axiosInstance } from "./utils/axiosInstance";
 import { useQuery } from "@tanstack/react-query";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -36,6 +36,12 @@ import MotivationGame from "./components/MotivationGame";
 import ReflectionGame from "./components/ReflectionGame";
 import SocialGame from "./components/SocialGame";
 import GoalTracker from "./components/GoalTracker";
+import Dashboard from "./pages/Dashboard";
+import { useAuthStore } from "./store/authStore";
+import { MentorshipMatching } from "./pages/MentorshipMatching";
+import { CrisisSupport } from "./pages/CrisisSupport";
+import { WellnessChallenges } from "./pages/WellnessChallenges";
+import { TeamCollaboration } from "./pages/TeamCollaboration";
 
 const moods = [
   { id: 1, label: "Stressed", emoji: "😣", value: 1 },
@@ -107,6 +113,15 @@ function App() {
   }, [mood?.data]);
 
   console.log("Mood:", mood);
+
+  const { isAuthenticated } = useAuthStore();
+
+  console.log(
+    "App rendering, isAuthenticated:",
+    isAuthenticated,
+    "isLoading:",
+    isLoading
+  );
 
   return (
     <div className="min-h-screen font-main flex flex-col dark:bg-darkbg dark:text-darkmodetext">
@@ -298,6 +313,22 @@ function App() {
                 </Protector>
               }
             />
+
+            <Route
+              path="/dashboard"
+              element={
+                <Protector>
+                  <Dashboard />
+                </Protector>
+              }
+            />
+
+            <Route path="/login" element={<Navigate to="/dashboard" />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/mentorship" element={<MentorshipMatching />} />
+            <Route path="/crisis" element={<CrisisSupport />} />
+            <Route path="/challenges" element={<WellnessChallenges />} />
+            <Route path="/teams" element={<TeamCollaboration />} />
           </Routes>
         </main>
         <Footer />

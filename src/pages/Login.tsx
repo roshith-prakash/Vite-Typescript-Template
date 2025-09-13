@@ -12,13 +12,18 @@ import {
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { Link, useNavigate } from "react-router-dom";
-import { isValidEmail, isValidPassword } from "@/functions/regexFunctions";
+import {
+  isValidEmail,
+  isValidPassword,
+} from "@/firebase/functions/regexFunctions";
 import toast from "react-hot-toast";
 import { axiosInstance } from "@/utils/axiosInstance";
 import { FaGoogle } from "react-icons/fa6";
 import { useDBUser } from "@/context/UserContext";
 
 const provider = new GoogleAuthProvider();
+
+import logo from "@/assets/logo_cropped.png";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -167,12 +172,7 @@ const Login = () => {
       <div className="lg:min-h-[89vh] flex w-full">
         {/* Image Div - displayed only on laptop */}
         <div className="hidden lg:flex lg:flex-1 items-center justify-center">
-          <img
-            src={
-              "https://res.cloudinary.com/do8rpl9l4/image/upload/v1741164523/racecar2_kznips.svg"
-            }
-            className="max-w-[70%]"
-          />
+          <img src={logo} className="max-w-[70%]" />
         </div>
 
         {/* Right Div */}

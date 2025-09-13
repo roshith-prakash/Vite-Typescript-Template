@@ -68,8 +68,9 @@ export default function EQTest() {
         Complete Your EQ Questionnaire
       </h2>
       <p className="text-sm text-gray-500 mb-6">
-        Rate each item from 1 (least) to 5 (most). Your responses help us
-        analyze your emotional intelligence. Be Honest - we're here to help!
+        Rate each item from 1 (least likely) to 5 (most likely). Your responses
+        help us analyze your emotional intelligence. Be Honest - we're here to
+        help!
       </p>
 
       {/* Optional: Progress Bar */}

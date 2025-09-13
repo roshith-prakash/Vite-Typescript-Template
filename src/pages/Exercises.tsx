@@ -89,7 +89,7 @@ const ExercisesPage = () => {
             <p>
               {" "}
               🌟 Recommended Exercises for{" "}
-              <span className="text-teal-600">{dbUser?.eqLevel} EQ</span>{" "}
+              <span className="text-teal-600">'{dbUser?.eqLevel}' EQ</span>{" "}
             </p>
           ) : (
             <p>Please take the EQ Assessment for better suggestions</p>
