@@ -100,6 +100,8 @@ const mockChallenges: Challenge[] = [
   },
 ];
 
+const names = ["Alice", "Bob", "Charlie", "Diana", "Ethan"];
+
 export const WellnessChallenges: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [challenges, setChallenges] = useState<Challenge[]>(mockChallenges);
@@ -374,28 +376,28 @@ export const WellnessChallenges: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {[1, 2, 3, 4, 5].map((rank) => (
+            {names.map((name, index) => (
               <div
-                key={rank}
+                key={name}
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
               >
                 <div className="flex items-center">
                   <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center mr-3">
                     <span className="text-sm font-semibold text-gray-600">
-                      #{rank}
+                      #{index + 1}
                     </span>
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">User {rank}</p>
+                    <p className="font-medium text-gray-900">{name}</p>
                     <p className="text-sm text-gray-500">
-                      2,{Math.floor(Math.random() * 900) + 100} points
+                      {Math.floor(Math.random() * 5000) + 1000} points
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center text-yellow-500">
                   <Star className="h-4 w-4 fill-current mr-1" />
                   <span className="text-sm font-medium">
-                    {4.5 + Math.random() * 0.5}
+                    {(4.0 + Math.random()).toFixed(1)}
                   </span>
                 </div>
               </div>

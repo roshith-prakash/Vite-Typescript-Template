@@ -1,4 +1,5 @@
 import { Flower2, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
@@ -23,24 +24,43 @@ export default function Footer() {
           </h3>
           <ul className="space-y-2 text-sm">
             <li>
-              <a href="#features" className="hover:text-purple-600 transition">
-                Features
-              </a>
+              <Link
+                to="/dashboard"
+                className="hover:text-purple-600 transition"
+              >
+                Dashboard
+              </Link>
             </li>
             <li>
-              <a href="#community" className="hover:text-purple-600 transition">
-                Community
-              </a>
+              <Link to="/journal" className="hover:text-purple-600 transition">
+                Journal
+              </Link>
             </li>
             <li>
-              <a href="#resources" className="hover:text-purple-600 transition">
-                Resources
-              </a>
+              <Link to="/eq-test" className="hover:text-purple-600 transition">
+                EQ Test
+              </Link>
             </li>
             <li>
-              <a href="#contact" className="hover:text-purple-600 transition">
-                Contact
-              </a>
+              <Link
+                to="/exercises"
+                className="hover:text-purple-600 transition"
+              >
+                Exercises
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/challenges"
+                className="hover:text-purple-600 transition"
+              >
+                Wellness Challenges
+              </Link>
+            </li>
+            <li>
+              <Link to="/profile" className="hover:text-purple-600 transition">
+                Profile
+              </Link>
             </li>
           </ul>
         </div>

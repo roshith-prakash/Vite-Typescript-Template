@@ -6,7 +6,7 @@ import {
   Signout,
   Signup,
 } from "./pages";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { axiosInstance } from "./utils/axiosInstance";
 import { useQuery } from "@tanstack/react-query";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -24,7 +24,6 @@ import Notes from "./pages/Notes";
 import Note from "./pages/Note";
 import CounsellorDashboard from "./pages/CounsellorLandingPage";
 import WellnessOrganizerDashboard from "./pages/WellnessOrganizer";
-import CrisisSupportHelpline from "./pages/CrisisHelpine";
 import Chatroom from "./pages/ChatRoom";
 import HighEQUsers from "./pages/HighEQUsers";
 import ExercisesPage from "./pages/Exercises";
@@ -176,6 +175,11 @@ function App() {
             <Route path="/signout" element={<Signout />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/auth-action" element={<AuthAction />} />
+            <Route path="/counsellor" element={<CounsellorDashboard />} />
+            <Route
+              path="/wellness-organizer"
+              element={<WellnessOrganizerDashboard />}
+            />
 
             <Route
               path="/profile"
@@ -233,21 +237,31 @@ function App() {
               }
             />
 
-            <Route path="/counsellor" element={<CounsellorDashboard />} />
             <Route
-              path="/wellness-organizer"
-              element={<WellnessOrganizerDashboard />}
+              path="/chat"
+              element={
+                <Protector>
+                  <Chatroom />
+                </Protector>
+              }
+            />
+            <Route
+              path="/room"
+              element={
+                <Protector>
+                  <HighEQUsers />
+                </Protector>
+              }
             />
 
             <Route
-              path="/crisis-helpline"
-              element={<CrisisSupportHelpline />}
+              path="/exercises"
+              element={
+                <Protector>
+                  <ExercisesPage />
+                </Protector>
+              }
             />
-
-            <Route path="/chat" element={<Chatroom />} />
-            <Route path="/room" element={<HighEQUsers />} />
-
-            <Route path="/exercises" element={<ExercisesPage />} />
 
             <Route
               path="/breathing"
@@ -323,12 +337,38 @@ function App() {
               }
             />
 
-            <Route path="/login" element={<Navigate to="/dashboard" />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/mentorship" element={<MentorshipMatching />} />
-            <Route path="/crisis" element={<CrisisSupport />} />
-            <Route path="/challenges" element={<WellnessChallenges />} />
-            <Route path="/teams" element={<TeamCollaboration />} />
+            <Route
+              path="/mentorship"
+              element={
+                <Protector>
+                  <MentorshipMatching />
+                </Protector>
+              }
+            />
+            <Route
+              path="/crisis"
+              element={
+                <Protector>
+                  <CrisisSupport />
+                </Protector>
+              }
+            />
+            <Route
+              path="/challenges"
+              element={
+                <Protector>
+                  <WellnessChallenges />
+                </Protector>
+              }
+            />
+            <Route
+              path="/teams"
+              element={
+                <Protector>
+                  <TeamCollaboration />
+                </Protector>
+              }
+            />
           </Routes>
         </main>
         <Footer />

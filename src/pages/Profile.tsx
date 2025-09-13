@@ -1,16 +1,66 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { PrimaryButton, SecondaryButton } from "@/components";
 import { useDBUser } from "../context/UserContext";
 import { BsFillTrash3Fill, BsPen } from "react-icons/bs";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { TfiWrite } from "react-icons/tfi";
 import { axiosInstance } from "../utils/axiosInstance";
 import { auth } from "../firebase/firebase";
 import { toast } from "react-hot-toast";
-import dayjs from "dayjs";
 import AlertModal from "@/components/reuseit/AlertModal";
-import Avatar from "@/components/reuseit/Avatar";
+import StreakDisplay from "@/components/Streak";
+import { Brain } from "lucide-react";
+
+interface EqLevelProps {
+  score: number; // 0–100
+  level: string; // e.g. "Low", "Moderate", "High"
+}
+
+function EqLevelCard({ score, level }: EqLevelProps) {
+  const getColor = () => {
+    if (score < 40) return "bg-red-100 text-red-700 border-red-200";
+    if (score < 70) return "bg-yellow-100 text-yellow-700 border-yellow-200";
+    return "bg-green-100 text-green-700 border-green-200";
+  };
+
+  return (
+    <div className="max-w-md w-full p-4 bg-white rounded-2xl shadow-md border border-gray-100 flex items-center gap-4">
+      <div className={`p-3 rounded-full border ${getColor()}`}>
+        <Brain className="w-6 h-6" />
+      </div>
+      <div className="flex-1">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-semibold">Emotional Quotient</h3>
+          <span className="text-xs text-gray-500">Score out of 100</span>
+        </div>
+        <div className="mt-2 flex items-end gap-2">
+          <span className="text-3xl font-bold">{score}</span>
+          <span className="text-sm text-gray-600">{level}</span>
+        </div>
+        <div className="w-full bg-gray-100 h-2 rounded-full mt-3">
+          <div
+            className={`h-2 rounded-full ${
+              score < 40
+                ? "bg-red-500"
+                : score < 70
+                ? "bg-yellow-500"
+                : "bg-green-500"
+            }`}
+            style={{ width: `${Math.min(score, 100)}%` }}
+          ></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Sample badges
+const badges = [
+  { name: "Early Bird", icon: "🌅" },
+  { name: "Night Owl", icon: "🌙" },
+  { name: "Consistency Master", icon: "🔥" },
+  { name: "EQ Guru", icon: "🧠" },
+  { name: "Streak Hero", icon: "🏆" },
+];
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -21,7 +71,7 @@ const Profile = () => {
 
   // Set window title.
   useEffect(() => {
-    document.title = `${dbUser?.name} | MindBloom`;
+    document.title = `${dbUser?.name} | EqWell`;
   }, [dbUser]);
 
   // Scroll to top
@@ -109,19 +159,24 @@ const Profile = () => {
       {/* Main */}
       <div className="lg:min-h-screen bg-bgwhite dark:bg-darkbg dark:text-darkmodetext w-full pb-20">
         {/* Background color div */}
-        <div className="bg-secondarydarkbg dark:bg-darkgrey border-b-4 border-black h-48 dark:border-white/10"></div>
-
+        <div className="bg-secondarydarkbg overflow-hidden dark:bg-darkgrey border-b-4 border-black h-48 dark:border-white/10"></div>
         {/* Profile Info Div */}
-        <div className="bg-white dark:bg-secondarydarkbg dark:border-white/25 shadow-xl -translate-y-14 border-2 min-h-52 pt-20 pb-10 rounded-lg mx-5 md:mx-10 lg:mx-20">
+        <div className="bg-white dark:bg-secondarydarkbg dark:border-white/25 shadow-xl -translate-y-14 border-2 min-h-40 pt-20 pb-10 rounded-lg mx-5 md:mx-10 lg:mx-20">
           {/* Floating Image */}
-          <div className="absolute w-full -top-16 flex justify-center">
-            <div>
-              <Avatar
-                className="h-34 w-34 !text-5xl border-secondarydarkbg border-10"
-                imageSrc={dbUser?.photoURL}
-                fallBackText={dbUser?.name}
+          <div className="absolute w-full -top-18 flex justify-center">
+            {dbUser?.photoURL ? (
+              <img
+                src={dbUser?.photoURL}
+                className="bg-white  rounded-full h-36 w-36 border-8 border-white dark:border-secondarydarkbg dark:border-darkgrey pointer-events-none"
               />
-            </div>
+            ) : (
+              <img
+                src={
+                  "https://res.cloudinary.com/do8rpl9l4/image/upload/v1740987081/accountcircle_axsjlm.png"
+                }
+                className="bg-secondarydarkbg rounded-full h-36 w-36 border-8 border-white dark:border-secondarydarkbg dark:border-darkgrey pointer-events-none"
+              />
+            )}
           </div>
 
           {/* Edit & delete icon on small screen */}
@@ -163,24 +218,29 @@ const Profile = () => {
           </div>
 
           {/* Name, Username and Bio + Stat Count */}
-          <div className="px-2 pt-3">
-            {/* Name of the user */}
+          <div className="px-2">
             <p className="text-center text-3xl font-bold">{dbUser?.name}</p>
-
-            {/* User's bio */}
-            {dbUser?.bio && (
-              <p className="px-4 my-10 text-md text-center">{dbUser?.bio}</p>
-            )}
           </div>
+        </div>
+        <div className="flex justify-center space-x-3 overflow-x-auto pb-2">
+          {badges.map((badge, index) => (
+            <div
+              key={index}
+              className="flex flex-col items-center justify-center min-w-[120px] px-3 py-2 bg-white rounded-xl shadow-md text-center cursor-pointer hover:scale-105 transition-transform"
+              title={badge.name}
+            >
+              <span className="text-4xl">{badge.icon}</span>
+              <span className="text-sm text-gray-600 mt-2">{badge.name}</span>
+            </div>
+          ))}
+        </div>
 
-          {/* Separator */}
-          <hr className="my-5 mx-2 dark:border-white/25" />
+        <div className="mt-10 flex justify-center">
+          <StreakDisplay />
+        </div>
 
-          {/* Day of joining */}
-          <div className="mt-5 text-greyText flex justify-center items-center gap-x-2">
-            <TfiWrite /> Started your wellness journey on{" "}
-            {dayjs(new Date(dbUser?.createdAt)).format("MMM DD, YYYY")}.
-          </div>
+        <div className="mt-10 flex justify-center">
+          <EqLevelCard level={dbUser?.eqLevel} score={dbUser?.eqScore} />
         </div>
       </div>
     </>

@@ -30,7 +30,7 @@ export default function LandingPage() {
   const { dbUser } = useDBUser();
   const navigate = useNavigate();
   return (
-    <div className="min-h-screen bg-gradient-to-b from-pink-100 via-purple-100 to-blue-100 text-gray-700">
+    <div className="min-h-screen  text-gray-700">
       {/* Hero Section */}
       <section className="max-w-7xl text-center lg:text-left mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-10">
         <motion.div
@@ -47,7 +47,16 @@ export default function LandingPage() {
             with supportive communities, and bloom into your best self.
           </p>
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button className="bg-purple-500 hover:bg-purple-600 text-white rounded-2xl px-6 py-3 text-lg shadow-lg">
+            <Button
+              onClick={() => {
+                if (dbUser) {
+                  navigate("/profile");
+                } else {
+                  navigate("/signup");
+                }
+              }}
+              className="bg-purple-500 hover:bg-purple-600 text-white rounded-2xl px-6 py-3 text-lg shadow-lg"
+            >
               Get Started
             </Button>
           </motion.div>
@@ -68,7 +77,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section className="bg-white/70 backdrop-blur-md py-16">
+      <section className="bg-gradient-to-b from-pink-100 via-purple-100 to-blue-100 backdrop-blur-md py-16">
         <div className="max-w-6xl mx-auto px-6">
           <motion.h2
             variants={fadeInUp}

@@ -21,6 +21,43 @@ import { PiSignOutFill } from "react-icons/pi";
 import Avatar from "@/components/reuseit/Avatar";
 import AlertModal from "@/components/reuseit/AlertModal";
 import { Flower2 } from "lucide-react";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "./ui/navigation-menu";
+import { cn } from "@/lib/utils";
+
+const ListItem = ({
+  className,
+  title,
+  to,
+  onClick = () => {},
+  ...props
+}: {
+  className: string;
+  title: string;
+  to: string;
+  onClick?: () => void;
+}) => {
+  return (
+    <NavigationMenuLink onClick={onClick} asChild>
+      <Link
+        to={to}
+        className={cn(
+          "block w-full select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors  focus:bg-accent focus:text-accent-foreground font-medium text-nowrap",
+          className
+        )}
+        {...props}
+      >
+        {title}
+      </Link>
+    </NavigationMenuLink>
+  );
+};
 
 const Navbar = () => {
   const { dbUser } = useDBUser();
@@ -113,7 +150,7 @@ const Navbar = () => {
         </Link>
 
         {/* LG screen links */}
-        <div className="hidden items-center text-lg font-semibold -translate-x-10 gap-x-8  lg:flex">
+        <div className="hidden items-center text-md font-medium -translate-x-10 gap-x-8  lg:flex">
           {/* Home Page */}
           <Link
             to="/"
@@ -124,29 +161,82 @@ const Navbar = () => {
 
           {dbUser?.firebaseUID ? (
             <>
-              <Link to="/eq-test" className="hover:text-indigo-600 transition">
-                EQ Test
-              </Link>
+              {/* Self help */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-md font-medium ">
+                      Self-Help
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="p-2 px-4">
+                      <ListItem
+                        to="/eq-test"
+                        title="EQ Test"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                      <ListItem
+                        to="/exercises"
+                        title="Exercises"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                      <ListItem
+                        to="/emotional-coach"
+                        title="AI-Friend"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                      <ListItem
+                        to="/journal"
+                        title="Journal"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+              {/* Dashboards */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="text-md font-medium ">
+                      Dashboard
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="p-2 px-4">
+                      <ListItem
+                        to="/dashboard"
+                        title="Your Dashboard"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                      <ListItem
+                        to="/counsellor"
+                        title="Counsellor Dashboard"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                      <ListItem
+                        to="/wellness-organizer"
+                        title="Community Admin Dashboard"
+                        className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                      ></ListItem>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
               <Link
-                to="/exercises"
+                to="/challenges"
                 className="hover:text-indigo-600 transition"
               >
-                Exercises
+                Challenges
+              </Link>
+              <Link to="/teams" className="hover:text-indigo-600 transition">
+                Teams
               </Link>
               <Link
-                to="/emotional-coach"
+                to="/mentorship"
                 className="hover:text-indigo-600 transition"
               >
-                Chatbot
-              </Link>
-              <Link to="/journal" className="hover:text-indigo-600 transition">
-                Journal
+                Mentorship
               </Link>{" "}
-              <Link
-                to="/dashboard"
-                className="hover:text-indigo-600 transition"
-              >
-                Dashboard
+              <Link to="/crisis" className="hover:text-indigo-600 transition">
+                Crisis
               </Link>{" "}
             </>
           ) : (
@@ -416,7 +506,7 @@ const Navbar = () => {
             />
           </div>
 
-          <div className="mt-20 flex flex-col text-xl  font-semibold items-center justify-between gap-y-12 px-8">
+          <div className="mt-20 flex flex-col text-xl font-medium items-center justify-between gap-y-8 px-8">
             {/*  Add your links here */}
             <button
               onClick={() => handleSearch("/")}
@@ -429,47 +519,83 @@ const Navbar = () => {
 
             {dbUser ? (
               <>
-                <button
-                  onClick={() => handleSearch("/eq-assessment")}
-                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
-                  tabIndex={0}
-                  aria-label="Notes"
+                {/* Self help */}
+                <NavigationMenu>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger className="text-md font-medium ">
+                        Self-Help
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent className="p-2 px-4">
+                        <ListItem
+                          to="/eq-test"
+                          title="EQ Test"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                        <ListItem
+                          to="/exercises"
+                          title="Exercises"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                        <ListItem
+                          to="/emotional-coach"
+                          title="AI-Friend"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                        <ListItem
+                          to="/journal"
+                          title="Journal"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+                {/* Dashboards */}
+                <NavigationMenu>
+                  <NavigationMenuList>
+                    <NavigationMenuItem>
+                      <NavigationMenuTrigger className="text-md font-medium ">
+                        Dashboard
+                      </NavigationMenuTrigger>
+                      <NavigationMenuContent className="p-2 px-4">
+                        <ListItem
+                          to="/dashboard"
+                          title="Your Dashboard"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                        <ListItem
+                          to="/counsellor"
+                          title="Counsellor Dashboard"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                        <ListItem
+                          to="/wellness-organizer"
+                          title="Community Admin Dashboard"
+                          className="!text-md font-medium text-center hover:text-cta dark:hover:text-darkmodeCTA transition-all"
+                        ></ListItem>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  </NavigationMenuList>
+                </NavigationMenu>
+                <Link
+                  to="/challenges"
+                  className="hover:text-indigo-600 transition"
                 >
-                  EQ Test
-                </button>
-                <button
-                  onClick={() => handleSearch("/exercises")}
-                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
-                  tabIndex={0}
-                  aria-label="Notes"
+                  Challenges
+                </Link>
+                <Link to="/teams" className="hover:text-indigo-600 transition">
+                  Teams
+                </Link>
+                <Link
+                  to="/mentorship"
+                  className="hover:text-indigo-600 transition"
                 >
-                  Exercises
-                </button>
-                <button
-                  onClick={() => handleSearch("/wellness-ai")}
-                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
-                  tabIndex={0}
-                  aria-label="Notes"
-                >
-                  Chatbot
-                </button>
-                <button
-                  onClick={() => handleSearch("/journal")}
-                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
-                  tabIndex={0}
-                  aria-label="Files"
-                >
-                  Journal
-                </button>
-                <button
-                  onClick={() => handleSearch("/dashboard")}
-                  className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
-                  tabIndex={0}
-                  aria-label="Files"
-                >
-                  Dashboard
-                </button>
-
+                  Mentorship
+                </Link>{" "}
+                <Link to="/crisis" className="hover:text-indigo-600 transition">
+                  Crisis
+                </Link>{" "}
                 <button
                   onClick={() => handleSearch("/signout")}
                   className="hover:text-cta dark:hover-darkmodeCTA w-fit cursor-pointer transition-all"
