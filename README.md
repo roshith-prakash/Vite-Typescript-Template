@@ -1,14 +1,15 @@
 # Vite TypeScript Template
 
-A clean React, Vite, TypeScript, Tailwind CSS, and shadcn/ui starter.
+A minimal React, Vite, TypeScript, and Tailwind CSS starter.
 
 ## Included
 
-- TypeScript, React, and Vite
-- Tailwind CSS v4 and shadcn/ui configuration
-- Axios
-- TanStack Query
-- Firebase SDK
+- React, Vite, and TypeScript
+- Tailwind CSS v4 and `tw-animate-css`
+- ESLint flat config
+- Pre-configured folder structure (`assets`, `components`, `constants`, `context`, `functions`, `hooks`, `lib`, `pages`, `utils`)
+
+UI libraries, routing, data fetching, HTTP clients, and backend SDKs are intentionally left out so you can install whatever fits your project.
 
 ## Start a project
 
@@ -17,10 +18,10 @@ npm install
 npm run dev
 ```
 
-## Add shadcn/ui components
+## Scripts
 
-```bash
-npx shadcn@latest add button
-```
-
-This template deliberately includes no application pages or UI components.
+- `npm run dev` — start the Vite dev server
+- `npm run build` — type-check and build for production
+- `npm run preview` — preview the production build
+- `npm run lint` — run ESLint
+- `npm run setup` — install and configure shadcn/ui, Axios, Firebase, TanStack Query, and React Router
